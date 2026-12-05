@@ -23,7 +23,7 @@ function readEnv(value: string | undefined, fallback: string): string {
 }
 
 export const siteName = 'Print Your Vehicle';
-export const repoUrl = 'https://github.com/printyourvehicle/website';
+export const repoUrl = 'https://github.com/PrintYourVehicle/printyourvehicle.com';
 
 export const socials = {
 	github: 'https://github.com/printyourvehicle',
