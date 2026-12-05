@@ -1,6 +1,6 @@
 # Print Your Vehicle
 
-> Print Your Vehicle is a free, open-source library of 3D car meshes for 3D printing, plus a few print-ready models. Meshes are game-extracted from 1:1 real car scans and distributed as Blender files. Source code is at https://github.com/printyourvehicle/website.
+> Print Your Vehicle is a free, open-source library of 3D car meshes for 3D printing, plus a few print-ready models. Meshes are game-extracted from 1:1 real car scans and distributed as Blender files. Source code is at https://github.com/PrintYourVehicle/printyourvehicle.com.
 
 The library holds hundreds of car meshes. Each mesh has three downloads (full car, outer body shell, interior only) and six gallery images. Ready-to-print models ship as ZIP archives of STL or OBJ parts. Use the catalog links below for exact counts and every model.
 
