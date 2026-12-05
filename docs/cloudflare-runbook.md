@@ -33,6 +33,7 @@ Also check the `.agents/` folder and any `.env` files that were ever committed.
 2. Build command `pnpm build`, deploy command `npx wrangler deploy`.
 3. Runtime values: `PUBLIC_ASSET_BASE_URL`, `PUBLIC_SITE_URL`, `PUBLIC_GA_MEASUREMENT_ID` (and optionally `PUBLIC_CONTACT_EMAIL`) come from `vars` in `wrangler.jsonc`. Do not set them as plain-text variables in the dashboard, because `wrangler deploy` overwrites them. SSR pages read these at runtime.
 4. Build variables: also set the same values in Settings, Builds, Variables, for each build trigger. The prerendered `sitemap.xml`, `llms-full.txt` and `api/models.json` bake the values in at build time. A missing `PUBLIC_SITE_URL` silently produces `printyourvehicle.com` URLs.
+5. After a successful build, `.github/workflows/release.yml` waits for the `Workers Builds: website` check on the commit, then records a `production` deployment and creates a dated GitHub Release. Rename the check in that workflow if the Worker name changes.
 
 ## 4. Analytics secret
 

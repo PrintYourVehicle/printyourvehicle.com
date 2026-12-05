@@ -1,0 +1,70 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  deployments: write
+  checks: read
+  statuses: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release after deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      SHA: ${{ github.sha }}
+      DEPLOY_CHECK: 'Workers Builds: website'
+      SITE_URL: https://printyourvehicle.com
+    steps:
+      - name: Wait for the Cloudflare deployment
+        run: |
+          deadline=$((SECONDS + 1200))
+          while true; do
+            result=$(gh api "repos/$GH_REPO/commits/$SHA/check-runs?per_page=100" \
+              --jq ".check_runs | map(select(.name == \"$DEPLOY_CHECK\")) | first | if . == null then \"missing\" elif .status != \"completed\" then \"pending\" else .conclusion end")
+            echo "$DEPLOY_CHECK: $result"
+            case "$result" in
+              success) break ;;
+              missing | pending) ;;
+              *) echo "Deployment did not succeed ($result). No release created."; exit 1 ;;
+            esac
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "Timed out waiting for $DEPLOY_CHECK. No release created."
+              exit 1
+            fi
+            sleep 20
+          done
+
+      - name: Record production deployment
+        run: |
+          deployment_id=$(jq -n --arg ref "$SHA" \
+            '{ref: $ref, environment: "production", description: "Cloudflare Workers Builds", auto_merge: false, required_contexts: []}' \
+            | gh api "repos/$GH_REPO/deployments" --input - --jq .id)
+          gh api "repos/$GH_REPO/deployments/$deployment_id/statuses" \
+            -f state=success \
+            -f environment=production \
+            -f environment_url="$SITE_URL" \
+            -f description='Deployed to Cloudflare Workers' \
+            --silent
+
+      - name: Create GitHub Release
+        run: |
+          base="v$(date -u +%Y.%m.%d)"
+          tag="$base"
+          n=2
+          while gh api "repos/$GH_REPO/git/ref/tags/$tag" --silent 2>/dev/null; do
+            tag="$base.$n"
+            n=$((n + 1))
+          done
+          gh release create "$tag" --target "$SHA" --title "$tag" --generate-notes

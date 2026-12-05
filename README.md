@@ -55,6 +55,11 @@ The site deploys to Cloudflare Workers through Workers Builds (`pnpm run build`,
 and bucket names. Bucket layout, custom domains and other setup steps are in
 [docs/cloudflare-runbook.md](docs/cloudflare-runbook.md).
 
+## Releases
+
+Each successful production deploy from `main` creates a dated GitHub Release (`vYYYY.MM.DD`) and a
+`production` deployment entry (see `.github/workflows/release.yml`).
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) and
