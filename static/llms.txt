@@ -1,0 +1,37 @@
+# Print Your Vehicle
+
+> Print Your Vehicle is a free, open-source library of 3D car meshes for 3D printing, plus a few print-ready models. Meshes are game-extracted from 1:1 real car scans and distributed as Blender files. Source code is at https://github.com/printyourvehicle/website.
+
+The library holds hundreds of car meshes. Each mesh has three downloads (full car, outer body shell, interior only) and six gallery images. Ready-to-print models ship as ZIP archives of STL or OBJ parts. Use the catalog links below for exact counts and every model.
+
+Models are shared under CC BY-NC-SA 4.0 (non-commercial). Vehicle designs, trademarks and game assets remain the property of their owners. See the Research Use Notice on each model page.
+
+## Catalog
+
+- [Full model list](https://printyourvehicle.com/llms-full.txt): plain text list of every model with id, make, model, year, page URL and download URL
+- [Catalog JSON](https://printyourvehicle.com/api/models.json): the same data as JSON, CORS enabled
+- [Sitemap](https://printyourvehicle.com/sitemap.xml): every public page
+
+## Pages
+
+- [Models](https://printyourvehicle.com/models): browse and search all car meshes and ready-to-print models
+- [Ready-to-print models](https://printyourvehicle.com/models#ready-to-print): print-ready STL/OBJ models such as the Koenigsegg Jesko, Lamborghini Countach, F1 car and Aventador SVJ
+- [Research](https://printyourvehicle.com/research): work on converting game meshes to printable files (quad retopology, wall thickness)
+- [Help us](https://printyourvehicle.com/help-us): contribute models, scans, code or funds
+- [About](https://printyourvehicle.com/from-founder): the project and its origins
+- [Privacy](https://printyourvehicle.com/privacy): what the site collects
+
+## Model pages
+
+- Mesh page pattern: https://printyourvehicle.com/models/{id}
+- Ready-to-print page pattern: https://printyourvehicle.com/models/ready-to-print/{id}
+- Download endpoints under /api/download/ are rate limited and disallowed in robots.txt. Prefer linking to model pages.
+
+## Optional
+
+- [GitHub](https://github.com/printyourvehicle): organization and source code
+- [Discord](https://discord.gg/65hQXzh43D): community chat
+
+## How to cite
+
+Print Your Vehicle (printyourvehicle.com), a free open-source 3D car model library for 3D printing.

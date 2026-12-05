@@ -1,0 +1,30 @@
+// Copy this file to wrangler.jsonc in your fork and replace the placeholders.
+// wrangler.jsonc in the upstream repository is the maintainer configuration.
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "your-worker-name",
+	"compatibility_date": "2026-06-01",
+	"compatibility_flags": ["nodejs_als"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	// Public runtime values. Set your own. Leave the GA id empty to disable analytics.
+	// GA_API_SECRET is a secret: set it in the dashboard, never here.
+	"vars": {
+		"PUBLIC_ASSET_BASE_URL": "https://assets.example.com",
+		"PUBLIC_SITE_URL": "https://example.com",
+		"PUBLIC_GA_MEASUREMENT_ID": ""
+	},
+	"workers_dev": true,
+	"preview_urls": true,
+	"r2_buckets": [
+		{
+			// The code reads this binding name. Do not rename it.
+			"binding": "R2_BUCKET",
+			// Your own R2 bucket.
+			"bucket_name": "your-bucket-name"
+		}
+	]
+}

@@ -1,0 +1,41 @@
+name: Model request or correction
+description: Request a new model, or report wrong data on an existing one
+labels: [model]
+body:
+  - type: input
+    id: vehicle
+    attributes:
+      label: Vehicle
+      description: Make, model and year.
+      placeholder: Lamborghini Countach 1974
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - New model request
+        - Correction to an existing model
+        - Offer to contribute a model
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: Existing model id
+      description: For corrections only, for example LAM_AventadorSVJ_19.
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and source
+      description: Where the mesh or reference comes from, and whether you can share it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I have the right to share what I submit, or I am only requesting a model.
+          required: true

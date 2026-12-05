@@ -1,0 +1,24 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "pyv",
+	"compatibility_date": "2026-06-01",
+	"compatibility_flags": ["nodejs_als"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"vars": {
+		"PUBLIC_ASSET_BASE_URL": "https://assets.printyourvehicle.com",
+		"PUBLIC_SITE_URL": "https://printyourvehicle.com",
+		"PUBLIC_GA_MEASUREMENT_ID": "G-VRKSDNH0W8"
+	},
+	"workers_dev": true,
+	"preview_urls": true,
+	"r2_buckets": [
+		{
+			"binding": "R2_BUCKET",
+			"bucket_name": "print-your-vehicle"
+		}
+	]
+}
