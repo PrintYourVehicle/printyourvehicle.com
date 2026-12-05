@@ -31,8 +31,8 @@ importers:
         specifier: 2.6.2
         version: 2.6.2
       '@sveltejs/adapter-cloudflare':
-        specifier: ^7.2.8
-        version: 7.2.8(@sveltejs/kit@2.61.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.0(@typescript-eslint/types@8.74.0))(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.60.0(@typescript-eslint/types@8.74.0))(typescript@6.0.3)(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))(wrangler@4.170.0(@types/node@20.19.41))
+        specifier: ^7.2.10
+        version: 7.2.10(@sveltejs/kit@2.61.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.0(@typescript-eslint/types@8.74.0))(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.60.0(@typescript-eslint/types@8.74.0))(typescript@6.0.3)(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))(wrangler@4.170.0(@types/node@20.19.41))
       '@sveltejs/adapter-static':
         specifier: ^3.0.10
         version: 3.0.10(@sveltejs/kit@2.61.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.0(@typescript-eslint/types@8.74.0))(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.60.0(@typescript-eslint/types@8.74.0))(typescript@6.0.3)(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))
@@ -1010,8 +1010,8 @@ packages:
     peerDependencies:
       acorn: ^8.9.0
 
-  '@sveltejs/adapter-cloudflare@7.2.8':
-    resolution: {integrity: sha512-bIdhY/Fi4AQmqiBdQVKnafH1h9Gw+xbCvHyUu4EouC8rJOU02zwhi14k/FDhQ0mJF1iblIu3m8UNQ8GpGIvIOQ==}
+  '@sveltejs/adapter-cloudflare@7.2.10':
+    resolution: {integrity: sha512-UtWtiuP/UYIInyXGWJrsntYQq76lr/b0QGPCJwvKNMuVqhZ+12TXUMKnJOEiHerf0+qABuDml1uuEiOHZU4OaA==}
     peerDependencies:
       '@sveltejs/kit': ^2.0.0
       wrangler: ^4.0.0
@@ -2939,7 +2939,7 @@ snapshots:
     dependencies:
       acorn: 8.19.0
 
-  '@sveltejs/adapter-cloudflare@7.2.8(@sveltejs/kit@2.61.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.0(@typescript-eslint/types@8.74.0))(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.60.0(@typescript-eslint/types@8.74.0))(typescript@6.0.3)(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))(wrangler@4.170.0(@types/node@20.19.41))':
+  '@sveltejs/adapter-cloudflare@7.2.10(@sveltejs/kit@2.61.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.0(@typescript-eslint/types@8.74.0))(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.60.0(@typescript-eslint/types@8.74.0))(typescript@6.0.3)(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))(wrangler@4.170.0(@types/node@20.19.41))':
     dependencies:
       '@cloudflare/workers-types': 4.20260531.1
       '@sveltejs/kit': 2.61.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.60.0(@typescript-eslint/types@8.74.0))(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.60.0(@typescript-eslint/types@8.74.0))(typescript@6.0.3)(vite@8.4.1(@types/node@20.19.41)(esbuild@0.28.2)(jiti@2.7.0))
