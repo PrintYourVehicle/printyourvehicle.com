@@ -26,7 +26,7 @@ Client events use gtag. `page_view` is sent manually (`send_page_view` is false)
 | `page_view`                     | client | `page_path`, `page_title`, `page_location`           |
 | `model_download_click`          | client | `mesh_id`, `make`, `file_type`                       |
 | `research_notice_confirm`       | client | `mesh_id`, `file_type`                               |
-| `ready_to_print_download_click` | client | `model_id`                                           |
+| `ready_to_print_download_click` | client | `model_id`, `file_type`                              |
 | `outbound_click`                | client | `link_url`, `link_domain`                            |
 | `discord_join`                  | client | `link_url`                                           |
 | `github_click`                  | client | `link_url`                                           |

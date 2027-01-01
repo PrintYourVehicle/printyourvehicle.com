@@ -1,15 +1,22 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getPrintableModel, readyToPrintZipKeys } from '$lib/data/printable-models';
+import { getPrintableModel, getReadyToPrintKey } from '$lib/data/printable-models';
 import { trackDownload } from '$lib/server/analytics';
 import { checkRateLimit, getClientIp, rateLimitedResponse } from '$lib/server/rate-limit';
 
-export const GET: RequestHandler = async ({ params, platform, request }) => {
+export const GET: RequestHandler = async ({ params, platform, request, url }) => {
 	const model = params.model;
 
-	if (!model || !Object.hasOwn(readyToPrintZipKeys, model)) {
-		error(404, 'Model not found');
+	// ?file=<id> picks one file of a model with several downloads. Default: the print pack.
+	const file = url.searchParams.get('file');
+	const key = getReadyToPrintKey(model, file);
+
+	if (!key) {
+		error(404, 'File not found');
 	}
+
+	const filename = key.split('/').pop() ?? `${model}.zip`;
+	const extension = filename.split('.').pop() ?? 'zip';
 
 	// Rate limit check
 	const result = checkRateLimit(getClientIp(request));
@@ -23,7 +30,6 @@ export const GET: RequestHandler = async ({ params, platform, request }) => {
 		error(500, 'Storage not configured');
 	}
 
-	const key = readyToPrintZipKeys[model];
 	const object = await bucket.get(key);
 
 	if (!object) {
@@ -36,13 +42,13 @@ export const GET: RequestHandler = async ({ params, platform, request }) => {
 		modelId: model,
 		make: printable?.manufacturer,
 		modelName: printable?.name,
-		fileType: 'zip'
+		fileType: file ?? 'zip'
 	});
 
 	return new Response(object.body, {
 		headers: {
-			'Content-Type': 'application/zip',
-			'Content-Disposition': `attachment; filename="${model}.zip"`,
+			'Content-Type': extension === 'pdf' ? 'application/pdf' : 'application/zip',
+			'Content-Disposition': `attachment; filename="${file ? filename : `${model}.zip`}"`,
 			'Content-Length': String(object.size),
 			'Cache-Control': 'private, no-store'
 		}

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { ArrowRight, ChevronLeft, ChevronRight, Printer, Box } from '@lucide/svelte';
 	import { assetUrl } from '$lib/config';
+	import peelImg from '$lib/assets/images/models/peel-p50.webp';
+	import miuraImg from '$lib/assets/images/models/miura.webp';
 	import jeskoImg from '$lib/assets/images/models/jesko.webp';
 	import countachImg from '$lib/assets/images/models/countach.webp';
 	import f1Img from '$lib/assets/images/models/f1.webp';
@@ -14,6 +16,32 @@
 	}
 
 	const slides: FeaturedModel[][] = [
+		[
+			{
+				name: 'Peel P50',
+				image: peelImg,
+				href: '/models/ready-to-print/peel-p50',
+				type: 'printable'
+			},
+			{
+				name: 'Lamborghini Miura P400',
+				image: miuraImg,
+				href: '/models/ready-to-print/lamborghini-miura-p400',
+				type: 'printable'
+			},
+			{
+				name: 'Lamborghini Aventador SVJ',
+				image: aventadorImg,
+				href: '/models/ready-to-print/aventador-svj',
+				type: 'printable'
+			},
+			{
+				name: 'Koenigsegg Jesko',
+				image: jeskoImg,
+				href: '/models/ready-to-print/koenigsegg-jesko',
+				type: 'printable'
+			}
+		],
 		[
 			{
 				name: 'Koenigsegg Jesko',

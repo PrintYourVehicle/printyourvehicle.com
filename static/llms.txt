@@ -1,10 +1,10 @@
 # Print Your Vehicle
 
-> Print Your Vehicle is a free, open-source library of 3D car meshes for 3D printing, plus a few print-ready models. Meshes are game-extracted from 1:1 real car scans and distributed as Blender files. Source code is at https://github.com/PrintYourVehicle/printyourvehicle.com.
+> Print Your Vehicle is a free library of 3D car meshes for 3D printing, plus a few print-ready models. Meshes are distributed as Blender files. The source code of the website is open source at https://github.com/PrintYourVehicle/printyourvehicle.com.
 
 The library holds hundreds of car meshes. Each mesh has three downloads (full car, outer body shell, interior only) and six gallery images. Ready-to-print models ship as ZIP archives of STL or OBJ parts. Use the catalog links below for exact counts and every model.
 
-Models are shared under CC BY-NC-SA 4.0 (non-commercial). Vehicle designs, trademarks and game assets remain the property of their owners. See the Research Use Notice on each model page.
+License: always free for individuals and builders, for personal use. Other websites, directories and businesses need permission from Print Your Vehicle, or a partnership, before they host, list, sell or share the files or use the Print Your Vehicle (PYV) name, logo, models or other work. Car names, badges and vehicle designs belong to their owners. Full terms: https://printyourvehicle.com/license
 
 ## Catalog
 
@@ -15,10 +15,11 @@ Models are shared under CC BY-NC-SA 4.0 (non-commercial). Vehicle designs, trade
 ## Pages
 
 - [Models](https://printyourvehicle.com/models): browse and search all car meshes and ready-to-print models
-- [Ready-to-print models](https://printyourvehicle.com/models#ready-to-print): print-ready STL/OBJ models such as the Koenigsegg Jesko, Lamborghini Countach, F1 car and Aventador SVJ
-- [Research](https://printyourvehicle.com/research): work on converting game meshes to printable files (quad retopology, wall thickness)
+- [Ready-to-print models](https://printyourvehicle.com/models#ready-to-print): print-ready STL/OBJ models such as the Peel P50, Lamborghini Miura P400, Koenigsegg Jesko, Lamborghini Countach, F1 car and Aventador SVJ. The Peel P50 and Miura P400 are rebuilt by the project's own mesh-to-CAD pipeline and also offer CAD files, a plywood buck and a build guide
+- [Research](https://printyourvehicle.com/research): dated log of experiments in converting meshes to CAD and printable parts, one page per experiment at /research/{id}, failures included
 - [Help us](https://printyourvehicle.com/help-us): contribute models, scans, code or funds
 - [About](https://printyourvehicle.com/from-founder): the project and its origins
+- [License](https://printyourvehicle.com/license): what is free, and who needs permission first
 - [Privacy](https://printyourvehicle.com/privacy): what the site collects
 
 ## Model pages
@@ -29,9 +30,10 @@ Models are shared under CC BY-NC-SA 4.0 (non-commercial). Vehicle designs, trade
 
 ## Optional
 
+- [mesh2cad](https://github.com/PrintYourVehicle/mesh2cad): scripts, inputs and measurements of every research experiment
 - [GitHub](https://github.com/printyourvehicle): organization and source code
 - [Discord](https://discord.gg/65hQXzh43D): community chat
 
 ## How to cite
 
-Print Your Vehicle (printyourvehicle.com), a free open-source 3D car model library for 3D printing.
+Print Your Vehicle (printyourvehicle.com), a free 3D car model library for 3D printing.

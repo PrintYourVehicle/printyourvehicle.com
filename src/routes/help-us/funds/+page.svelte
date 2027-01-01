@@ -30,7 +30,7 @@
 				Nobody owes us<br />a single penny.
 			</h1>
 			<p class="mt-6 text-lg text-muted-foreground md:text-xl">
-				This is open source. Everything is free and will stay free. But if you genuinely love this
+				Everything here is free for builders and will stay free. But if you genuinely love this
 				domain and want to help keep it running, here's the honest picture of what it costs to
 				maintain something like this.
 			</p>

@@ -57,6 +57,13 @@ console.log('✓ og-default.png');
 
 // ---- 2. Ready-to-print model OGs (photo + text overlay) ---------------------
 const models = [
+	{ id: 'peel-p50', file: 'peel-p50.webp', manufacturer: 'PEEL', name: 'P50' },
+	{
+		id: 'lamborghini-miura-p400',
+		file: 'miura.webp',
+		manufacturer: 'LAMBORGHINI',
+		name: 'Miura P400'
+	},
 	{ id: 'koenigsegg-jesko', file: 'jesko.webp', manufacturer: 'KOENIGSEGG', name: 'Jesko' },
 	{
 		id: 'lamborghini-countach',

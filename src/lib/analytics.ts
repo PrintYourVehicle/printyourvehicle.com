@@ -7,7 +7,7 @@
 export type AnalyticsEvents = {
 	page_view: { page_path: string; page_title: string; page_location: string };
 	model_download_click: { mesh_id: string; make: string; file_type: string };
-	ready_to_print_download_click: { model_id: string };
+	ready_to_print_download_click: { model_id: string; file_type: string };
 	research_notice_confirm: { mesh_id: string; file_type: string };
 	outbound_click: { link_url: string; link_domain: string };
 	discord_join: { link_url: string };

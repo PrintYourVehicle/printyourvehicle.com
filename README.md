@@ -62,7 +62,8 @@ Each successful production deploy from `main` creates a dated GitHub Release (`v
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) and
+See [CONTRIBUTING.md](CONTRIBUTING.md). AI assistants and anyone new to the code should start with
+[AGENTS.md](AGENTS.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) and
 report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
@@ -76,5 +77,5 @@ Attribution is required. Forks and deployments must keep the notice in [NOTICE](
 PrintYourVehicle.com with a link to [printyourvehicle.com](https://printyourvehicle.com) or
 [github.com/PrintYourVehicle](https://github.com/PrintYourVehicle).
 
-Models, images and research content are CC BY-NC-SA 4.0, and the name and logos are not covered by the
-code license. See [LICENSES.md](LICENSES.md).
+Models, images, guides and research are always free for individuals and builders, for personal use. Other sites,
+directories and businesses need permission or a partnership first, also for the name and logos. See [LICENSES.md](LICENSES.md).

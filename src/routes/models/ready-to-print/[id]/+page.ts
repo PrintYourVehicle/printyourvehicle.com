@@ -1,3 +1,5 @@
+import { getAllPrintableModels } from '$lib/data/printable-models';
+
 export function entries() {
-	return [{ id: 'koenigsegg-jesko' }, { id: 'lamborghini-countach' }, { id: 'f1-car' }];
+	return getAllPrintableModels().map(({ id }) => ({ id }));
 }

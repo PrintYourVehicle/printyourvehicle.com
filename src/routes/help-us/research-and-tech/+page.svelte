@@ -84,15 +84,14 @@
 			<div>
 				<h3 class="text-xl font-semibold">The core problem right now</h3>
 				<p class="mt-3 text-muted-foreground">
-					We have 623+ car meshes extracted from games. They're based on real 1:1 scans, accurate
-					down to the panel gaps. But they're triangle meshes optimized for rendering, not printing.
-					We need to convert them into clean, watertight, properly segmented geometry that can go
-					straight to a slicer. Doing this manually is slow. We're building automation to do it at
-					scale.
+					We have 623+ car meshes, detailed down to the panel gaps. But they're triangle meshes
+					optimized for rendering, not printing. We need to convert them into clean, watertight,
+					properly segmented geometry that can go straight to a slicer. Doing this manually is slow.
+					We're building automation to do it at scale.
 				</p>
 				<p class="mt-3 text-muted-foreground">
-					Once this pipeline works, every car that's ever been scanned for a game becomes instantly
-					printable. That's the goal.
+					Once this pipeline works, every car in the library becomes instantly printable. That's the
+					goal.
 				</p>
 			</div>
 		</div>

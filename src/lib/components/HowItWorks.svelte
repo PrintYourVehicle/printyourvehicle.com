@@ -10,7 +10,7 @@
 				</p>
 			</div>
 			<p class="max-w-sm text-sm text-muted-foreground">
-				Everything here is free, open source, and community-maintained.
+				Free for every builder, and maintained by the community.
 			</p>
 		</div>
 
@@ -39,8 +39,8 @@
 				</div>
 				<h3 class="mt-4 text-lg font-medium tracking-tight">Reverse Engineering</h3>
 				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-					We extract meshes from games (based on real 1:1 car scans) and manually convert them into
-					clean, printable geometry. Slow process, but the results are accurate.
+					We take a detailed mesh of a car, rebuild it as smooth CAD surfaces at full size, then cut
+					it into parts a printer can handle.
 				</p>
 			</div>
 			<div
@@ -51,10 +51,10 @@
 				>
 					03
 				</div>
-				<h3 class="mt-4 text-lg font-medium tracking-tight">R&D & Automation</h3>
+				<h3 class="mt-4 text-lg font-medium tracking-tight">Our own pipeline</h3>
 				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Manual conversion doesn't scale to 600+ cars. We're building automated pipelines to do the
-					mesh-to-print conversion so every model becomes printable without hand-work.
+					The Miura and the Peel P50 are the first cars out of it. Parts of the process still need
+					hand-work. We're removing that step by step, so it can reach all 600+ cars.
 				</p>
 			</div>
 		</div>

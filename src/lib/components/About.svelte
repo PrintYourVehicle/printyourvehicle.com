@@ -3,20 +3,23 @@
 	const STROKE_WIDTH = 1;
 	const PLUS_SIZE = 6;
 
+	import { getAllPrintableModels } from '$lib/data/printable-models';
 	import aboutImg1 from '$lib/assets/images/home/1_door.webp';
 	import aboutImg2 from '$lib/assets/images/home/2_parts.webp';
 	import aboutImg3 from '$lib/assets/images/home/3_printed_car.webp';
+
+	const printableCount = getAllPrintableModels().length;
 </script>
 
 <section class="pt-16 pb-8 md:pt-24 md:pb-12">
 	<!-- Hero Section -->
 	<section class="relative overflow-hidden py-10 md:py-12 lg:py-15">
 		<div>
-			<h1 class="text-4xl font-semibold tracking-tight md:text-5xl lg:text-6xl">
+			<h2 class="text-4xl font-semibold tracking-tight md:text-5xl lg:text-6xl">
 				A different<br />kind of project.
-			</h1>
+			</h2>
 			<p class="mt-4 max-w-2xl text-2xl text-muted-foreground md:text-3xl">
-				Open-source 3D printable vehicle models. Full scale. Free forever.
+				3D printable vehicle models. Full scale. Free for every builder.
 			</p>
 		</div>
 		<!-- Background decoration -->
@@ -67,7 +70,9 @@
 				<p class="mt-1 font-medium text-muted-foreground">Car meshes</p>
 			</div>
 			<div>
-				<h3 class="text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">4</h3>
+				<h3 class="text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">
+					{printableCount}
+				</h3>
 				<p class="mt-1 font-medium text-muted-foreground">Print-ready models</p>
 			</div>
 			<div>
@@ -76,7 +81,7 @@
 			</div>
 			<div>
 				<h3 class="text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl">100%</h3>
-				<p class="mt-1 font-medium text-muted-foreground">Open source & free</p>
+				<p class="mt-1 font-medium text-muted-foreground">Free for builders</p>
 			</div>
 		</div>
 	</section>
@@ -122,9 +127,8 @@
 			</div>
 			<div class="order-1 space-y-5 md:order-2 md:space-y-8 lg:space-y-10">
 				<p class="text-lg">
-					We started because we love cars and we love making things with our hands. Every model here
-					comes from real reference data, split into parts your printer can handle, with guides to
-					put it all together.
+					We started because we love cars and we love making things with our hands. We split our
+					cars into parts your printer can handle, so you can put a full-size one together at home.
 				</p>
 
 				<h2 class="text-2xl font-medium tracking-tight md:text-3xl">
@@ -132,9 +136,9 @@
 				</h2>
 
 				<p class="text-lg">
-					Everything is open source and community-driven. The Jesko, the Countach, the F1 car, all
-					free. If you want to contribute a model, fix a file, or just print something cool and post
-					it, you're already one of us.
+					Everything is free for builders and community-driven. The Peel P50, the Miura, the Jesko,
+					the Countach, the F1 car, all free. If you want to contribute a model, fix a file, or just
+					print something cool and post it, you're already one of us.
 				</p>
 			</div>
 		</div>
@@ -148,9 +152,9 @@
 				<p class="mt-5 text-lg md:mt-6">
 					A small group of car nerds, 3D printing hobbyists, and engineers. We design the models,
 					write the guides, test the prints, and put it all out there. The hard part is the
-					mesh-to-print conversion pipeline and we're actively solving that. If you know your way
-					around Blender, computational geometry, or just have a printer and want to test files,
-					come hang out.
+					mesh-to-print conversion pipeline. It works on its first cars now, and we're making it
+					cheaper and more precise. If you know your way around Blender, computational geometry, or
+					just have a printer and want to test files, come hang out.
 				</p>
 			</div>
 			<div

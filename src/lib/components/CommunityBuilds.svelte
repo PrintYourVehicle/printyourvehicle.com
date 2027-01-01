@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { getAllPrintableModels } from '$lib/data/printable-models';
+
+	const printableCount = getAllPrintableModels().length;
 </script>
 
 <section class="py-12 md:py-16">
@@ -47,7 +50,7 @@
 					<div>
 						<p class="text-sm font-medium">Pick a model</p>
 						<p class="mt-0.5 text-xs text-background/50">
-							4 ready to print, 600+ meshes to explore
+							{printableCount} ready to print, 600+ meshes to explore
 						</p>
 					</div>
 				</div>

@@ -31,7 +31,7 @@
 					<img src={logo} alt="Print Your Vehicle" class="h-8" />
 				</a>
 				<p class="mt-4 text-sm text-muted-foreground">
-					Open-source 1:1 scale 3D printable vehicle models. Download, print, assemble.
+					Full-size 3D printable vehicle models, free for every builder. Download, print, assemble.
 				</p>
 			</div>
 
@@ -102,6 +102,13 @@
 					</li>
 					<li>
 						<a
+							href={resolve('/license')}
+							class="text-sm text-muted-foreground transition-colors hover:text-foreground"
+							>License</a
+						>
+					</li>
+					<li>
+						<a
 							href={resolve('/privacy')}
 							class="text-sm text-muted-foreground transition-colors hover:text-foreground"
 							>Privacy</a
@@ -134,9 +141,9 @@
 		<div class="mt-12 border-t border-border pt-8">
 			<p class="text-xs leading-relaxed text-muted-foreground">
 				PrintYourVehicle is an independent, non-commercial research and community project. We are
-				not affiliated with or endorsed by any vehicle manufacturer, game developer, or publisher.
-				All trademarks and intellectual property remain the property of their respective owners.
-				Rights holders may submit removal requests
+				not affiliated with or endorsed by any vehicle manufacturer. All trademarks and intellectual
+				property remain the property of their respective owners. Rights holders may submit removal
+				requests
 				{#if config.contactEmail}
 					at
 					<a
@@ -160,7 +167,10 @@
 			class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row"
 		>
 			<p class="text-sm text-muted-foreground">
-				© {year} Print Your Vehicle. All rights reserved.
+				© {year} Print Your Vehicle. Free for personal use,
+				<a href={resolve('/license')} class="underline transition-colors hover:text-foreground"
+					>see the license</a
+				>.
 			</p>
 			<p class="text-sm text-muted-foreground">Made with ❤️ by the PYV community</p>
 		</div>

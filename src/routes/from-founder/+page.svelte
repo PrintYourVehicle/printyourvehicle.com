@@ -7,7 +7,7 @@
 
 <SEO
 	title="About — Print Your Vehicle"
-	description="The story behind Print Your Vehicle. From watching car shows as a kid to building an open-source platform for 3D printable car models."
+	description="The story behind Print Your Vehicle. From watching car shows as a kid to building a free platform for 3D printable car models."
 />
 
 <div class="mx-auto px-4 py-12 sm:px-6 md:w-9/12 md:py-16 lg:px-0">
@@ -116,8 +116,8 @@
 			<div class="rounded-lg border border-border p-5">
 				<h3 class="text-sm font-semibold">Open by default</h3>
 				<p class="mt-1.5 text-sm text-muted-foreground">
-					Every model free. Every tool open source. This isn't a company gating your hobby behind a
-					paywall. It's a community project built in the open.
+					Every model free for builders. Every tool open source. This isn't a company gating your
+					hobby behind a paywall. It's a community project built in the open.
 				</p>
 			</div>
 		</div>
@@ -128,9 +128,8 @@
 		<h2 class="text-xl font-semibold tracking-tight md:text-2xl">Where we are today</h2>
 		<div class="mt-4 max-w-3xl space-y-3 text-[15px] leading-[1.8] text-muted-foreground">
 			<p>
-				We've built the largest open-source library of accurate car meshes, 600+ models extracted
-				from video games, each based on 1:1 real car scans. Every panel gap, every badge, every body
-				line is accurate.
+				We've built a free library of 600+ detailed car meshes, with the panel gaps, the badges and
+				the body lines all there.
 			</p>
 			<p>
 				The catch right now? These are triangle meshes, they look perfect but can't be printed
@@ -142,10 +141,20 @@
 				to do it at scale.
 			</p>
 			<p>
-				We already have a few models fully converted and ready to print, thanks to generous people
-				from the 3D printing car community on Facebook who donated their converted files for this
-				project. Without them, we'd still be staring at unprintable triangles. More models are
-				coming as the community grows and our tools improve.
+				The first ready-to-print models came from generous people in the 3D printing car community
+				on Facebook who donated their converted files. Without them, we'd still be staring at
+				unprintable triangles.
+			</p>
+			<p>
+				Now our own pipeline has delivered its first two cars: the
+				<a href="/models/ready-to-print/peel-p50" class="underline hover:text-foreground"
+					>Peel P50</a
+				>
+				and the
+				<a
+					href="/models/ready-to-print/lamborghini-miura-p400"
+					class="underline hover:text-foreground">Lamborghini Miura P400</a
+				>. Next we make it cheaper to run and more precise, car by car.
 			</p>
 		</div>
 	</section>
@@ -163,7 +172,7 @@
 			</p>
 			<p>
 				<strong class="text-foreground">Phase 2:</strong> Automate mesh-to-print conversion at scale.
-				Every car that's ever been scanned becomes instantly printable.
+				Every car in the library becomes instantly printable.
 			</p>
 			<p>
 				<strong class="text-foreground">Phase 3:</strong> The software layer. A proper desktop app where

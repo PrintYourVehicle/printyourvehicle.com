@@ -1,10 +1,12 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { dev } from '$app/environment';
-	import { Download, ExternalLink, Loader2, Heart, ArrowRight } from '@lucide/svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import { Download, ExternalLink, Loader2, Heart, ArrowRight, BadgeCheck } from '@lucide/svelte';
+	import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
 	import SEO from '$lib/components/SEO.svelte';
 	import { getPrintableModel } from '$lib/data/printable-models';
+	import { formatFileSize } from '$lib/data/cars';
 	import { config } from '$lib/config';
 	import { toast } from 'svelte-sonner';
 	import { track } from '$lib/analytics';
@@ -13,41 +15,53 @@
 	import countachBanner from '$lib/assets/images/ready-to-print/countach.webp';
 	import f1Banner from '$lib/assets/images/ready-to-print/f1.webp';
 	import aventadorBanner from '$lib/assets/images/ready-to-print/aventador-svg.webp';
+	import miuraBanner from '$lib/assets/images/ready-to-print/miura.webp';
+	import peelBanner from '$lib/assets/images/ready-to-print/peel-p50.webp';
 
 	const banners: Record<string, string> = {
 		'koenigsegg-jesko': jeskoBanner,
 		'lamborghini-countach': countachBanner,
 		'f1-car': f1Banner,
-		'aventador-svj': aventadorBanner
+		'aventador-svj': aventadorBanner,
+		'lamborghini-miura-p400': miuraBanner,
+		'peel-p50': peelBanner
 	};
 
 	let id = $derived(page.params.id as string);
 	let modelData = $derived(id ? getPrintableModel(id) : undefined);
 	let model = $derived(modelData ? { ...modelData, banner: banners[id] || '' } : undefined);
 
-	let downloading = $state(false);
+	// Id of the file being downloaded, 'zip' for the single ZIP of older models.
+	let downloading = $state<string | null>(null);
 
-	// Gallery tab for combo models ('sliced' | 'nonsliced')
-	let galleryTab = $state<'sliced' | 'nonsliced'>('sliced');
+	type GalleryTab = 'overview' | 'sliced' | 'nonsliced';
 
-	let activeGallery = $derived(
-		model?.combo
-			? galleryTab === 'sliced'
-				? model.combo.slicedGallery
-				: model.combo.nonSlicedGallery
-			: (model?.gallery ?? [])
-	);
+	// Pipeline models have pictures of the whole car besides the two part sets.
+	let galleryTabs = $derived.by((): { id: GalleryTab; label: string; images: string[] }[] => {
+		if (!model?.combo) return [];
+		return [
+			...(model.pipeline
+				? [{ id: 'overview' as const, label: 'The car', images: model.gallery }]
+				: []),
+			{ id: 'sliced', label: 'Pre-sliced', images: model.combo.slicedGallery },
+			{ id: 'nonsliced', label: 'Non-sliced', images: model.combo.nonSlicedGallery }
+		];
+	});
+	let selectedTab = $state<GalleryTab | null>(null);
+	let activeTab = $derived(galleryTabs.find((tab) => tab.id === selectedTab) ?? galleryTabs[0]);
+	let activeGallery = $derived(activeTab?.images ?? model?.gallery ?? []);
 
-	function handleDownload() {
+	function handleDownload(file?: { id: string; url: string }) {
 		if (downloading) return;
-		downloading = true;
-		track('ready_to_print_download_click', { model_id: id });
+		downloading = file?.id ?? 'zip';
+		track('ready_to_print_download_click', { model_id: id, file_type: file?.id ?? 'zip' });
 
 		if (dev && modelData) {
 			// Local dev has no R2 binding, so download straight from the asset host.
-			window.location.href = modelData.zipUrl;
+			window.location.href = file?.url ?? modelData.zipUrl;
 		} else {
-			window.location.href = `/api/download/ready-to-print/${id}`;
+			const query = file ? `?file=${encodeURIComponent(file.id)}` : '';
+			window.location.href = `/api/download/ready-to-print/${id}${query}`;
 		}
 
 		toast.success('Download started', {
@@ -55,7 +69,7 @@
 		});
 
 		setTimeout(() => {
-			downloading = false;
+			downloading = null;
 		}, 3000);
 	}
 </script>
@@ -63,7 +77,9 @@
 {#if model}
 	<SEO
 		title="{model.manufacturer} {model.name} — Ready to Print | PYV"
-		description="Download {model.name} as a print-ready file. Pre-processed, watertight mesh optimized for FDM and resin 3D printers. Free and open-source."
+		description={model.pipeline
+			? `Free full-size ${model.name} files: print parts, CAD, plywood buck and build guide. Made by our own conversion pipeline.`
+			: `Download ${model.name} as a print-ready file. Pre-processed, watertight mesh optimized for FDM and resin 3D printers. Free for personal use.`}
 		image="/images/og/ready-to-print/{id}.jpg"
 		jsonLd={[
 			{
@@ -71,7 +87,9 @@
 				'@type': '3DModel',
 				'@id': `${config.siteUrl}/models/ready-to-print/${id}#3dmodel`,
 				name: `${model.manufacturer} ${model.name} — Print-Ready 3D Model`,
-				description: `Print-ready 3D model of ${model.name}. Watertight STL mesh optimized for FDM and resin 3D printers at ${model.scale} scale.`,
+				description: model.pipeline
+					? `Print-ready 3D model of ${model.name} at ${model.scale} scale, with CAD files, buck and build guide.`
+					: `Print-ready 3D model of ${model.name}. Watertight STL mesh optimized for FDM and resin 3D printers at ${model.scale} scale.`,
 				creator: { '@id': `${config.siteUrl}/#organization` },
 				encodingFormat: 'model/stl',
 				contentUrl: model.zipUrl,
@@ -85,11 +103,13 @@
 					availability: 'https://schema.org/InStock',
 					url: `${config.siteUrl}/models/ready-to-print/${id}`
 				},
-				license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+				license: `${config.siteUrl}/license`,
 				isAccessibleForFree: true,
 				additionalProperty: [
 					{ '@type': 'PropertyValue', name: 'printReady', value: 'true' },
-					{ '@type': 'PropertyValue', name: 'watertight', value: 'true' },
+					...(model.pipeline
+						? []
+						: [{ '@type': 'PropertyValue', name: 'watertight', value: 'true' }]),
 					{ '@type': 'PropertyValue', name: 'totalParts', value: String(model.totalParts) },
 					{ '@type': 'PropertyValue', name: 'preSliced', value: String(model.preSliced) },
 					{ '@type': 'PropertyValue', name: 'fileFormat', value: model.fileFormat }
@@ -128,6 +148,26 @@
 			<p class="mt-3 font-mono text-sm tracking-wide text-muted-foreground">
 				{model.tagline}
 			</p>
+			{#if model.communityVerified}
+				<p class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
+					<BadgeCheck class="size-5 text-emerald-600 dark:text-emerald-400" />
+					Community verified
+				</p>
+			{/if}
+			{#if model.downloads}
+				<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+					<Button href="#downloads" class="gap-2">
+						<Download class="size-4" />
+						Get the files
+					</Button>
+					<a
+						href="/research/{model.pipeline?.researchId ?? ''}"
+						class="text-sm font-medium underline underline-offset-4 transition-colors hover:text-muted-foreground"
+					>
+						Made by our own conversion pipeline
+					</a>
+				</div>
+			{/if}
 		</section>
 
 		<!-- Banner Image -->
@@ -181,6 +221,28 @@
 							<p class="mt-0.5 font-semibold">{model.scale}</p>
 						</div>
 					</div>
+					<div class="mt-5 h-px bg-border"></div>
+					<dl class="mt-5 space-y-4 text-sm">
+						<div>
+							<dt class="text-muted-foreground">Printing material</dt>
+							<dd class="mt-0.5 font-semibold">About {model.build.materialKg} kg</dd>
+							<dd class="mt-1 text-xs leading-relaxed text-muted-foreground">
+								Estimate in PETG with 1.8 mm walls and {model.build.infill}% infill. Supports and
+								waste not counted. {model.build.materialNote ?? ''}
+							</dd>
+						</div>
+						<div>
+							<dt class="text-muted-foreground">Size when built</dt>
+							<dd class="mt-0.5 font-semibold">
+								{[model.build.sizeMm.length, model.build.sizeMm.width, model.build.sizeMm.height]
+									.map((mm) => mm.toLocaleString('en-US'))
+									.join(' × ')} mm
+							</dd>
+							<dd class="mt-1 text-xs leading-relaxed text-muted-foreground">
+								Length × width × height. {model.build.sizeNote}
+							</dd>
+						</div>
+					</dl>
 					{#if model.combo}
 						<div class="mt-5 h-px bg-border"></div>
 						<div class="mt-5">
@@ -237,47 +299,131 @@
 			</div>
 		</section>
 
+		<!-- Made by our conversion pipeline -->
+		{#if model.pipeline}
+			<section class="mt-16 rounded-2xl bg-foreground p-6 text-background sm:p-10">
+				<div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+					<div>
+						<h2 class="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+							A product of our <span class="whitespace-nowrap">state-of-the-art</span> conversion pipeline
+						</h2>
+						<p class="mt-4 leading-[1.8] text-background/75">{model.pipeline.text}</p>
+						<a
+							href="/research/{model.pipeline.researchId}"
+							class="group mt-6 inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-4"
+						>
+							See how we made it, with all measurements
+							<ArrowRight class="size-3.5 transition-transform group-hover:translate-x-0.5" />
+						</a>
+					</div>
+					<dl class="grid grid-cols-2 content-center gap-x-6 gap-y-8">
+						{#each model.pipeline.facts as fact (fact.label)}
+							<div class="flex flex-col-reverse justify-end">
+								<dt class="mt-1 text-xs text-background/60">{fact.label}</dt>
+								<dd class="text-3xl font-semibold tracking-tight">{fact.value}</dd>
+							</div>
+						{/each}
+					</dl>
+				</div>
+			</section>
+		{/if}
+
 		<!-- Downloads -->
-		<section class="mt-20 border-t border-border pt-12">
+		<section id="downloads" class="mt-20 scroll-mt-24 border-t border-border pt-12">
 			<h2 class="font-mono text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase">
 				Downloads
 			</h2>
 			<p class="mt-2 text-sm text-muted-foreground">
-				{#if model.combo}
-					All files are free and open source. A single ZIP archive contains both the pre-sliced
-					parts and the whole non-sliced panels.
+				Free for personal use.
+				{#if model.downloads}
+					Take everything, or only what you need.
+				{:else if model.combo}
+					A single ZIP archive contains both the pre-sliced parts and the whole non-sliced panels.
 				{:else}
-					All files are free and open source. Single ZIP archive containing all print-ready STL
-					files.
+					A single ZIP archive contains all print-ready STL files.
 				{/if}
+				{model.note ?? ''}
 			</p>
 
-			<button
-				onclick={handleDownload}
-				disabled={downloading}
-				class="mt-6 flex w-full cursor-pointer items-center justify-between rounded-xl border border-border p-6 transition-colors hover:bg-muted/50 disabled:cursor-not-allowed disabled:opacity-60"
-			>
-				<div class="text-left">
-					<p class="text-base font-semibold">{model.name} - Complete Print Files</p>
-					<p class="mt-1 text-xs text-muted-foreground">
-						{#if model.combo}
-							ZIP archive · {model.combo.preSlicedParts} pre-sliced + {model.combo.nonSlicedParts} whole
-							panels
-						{:else}
-							ZIP archive · All parts included
-						{/if}
+			{#if model.downloads}
+				<ul class="mt-6 divide-y divide-border rounded-xl border border-border">
+					{#each model.downloads as file, i (file.id)}
+						<li class="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+							<div>
+								<h3 class="text-base font-semibold">{file.title}</h3>
+								<p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+									{file.description}
+								</p>
+							</div>
+							<Button
+								variant={i === 0 ? 'default' : 'outline'}
+								class="shrink-0 cursor-pointer gap-2 self-start sm:self-center"
+								disabled={downloading !== null}
+								aria-label="Download {file.title}, {formatFileSize(file.bytes)}"
+								onclick={() => handleDownload(file)}
+							>
+								{#if downloading === file.id}
+									<Loader2 class="size-4 animate-spin" />
+								{:else}
+									<Download class="size-4" />
+								{/if}
+								{file.url.endsWith('.pdf') ? 'PDF' : 'ZIP'}, {formatFileSize(file.bytes)}
+							</Button>
+						</li>
+					{/each}
+				</ul>
+				<div
+					class="mt-4 flex flex-col gap-4 rounded-xl bg-muted/50 p-6 sm:flex-row sm:items-center sm:justify-between"
+				>
+					<p class="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+						<strong class="font-semibold text-foreground">Building one?</strong> Come ask questions, report
+						parts that don't fit and show your progress on our Discord.
 					</p>
+					<a
+						href={config.socials.discord}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-lg bg-[#5865F2] px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 sm:self-center"
+					>
+						Join the Discord
+					</a>
 				</div>
-				<Button variant="default" class="gap-2">
-					{#if downloading}
-						<Loader2 class="size-4 animate-spin" />
-						Downloading...
-					{:else}
-						<Download class="size-4" />
-						Download ZIP
-					{/if}
-				</Button>
-			</button>
+			{:else}
+				<button
+					onclick={() => handleDownload()}
+					disabled={downloading !== null}
+					class="mt-6 flex w-full cursor-pointer items-center justify-between rounded-xl border border-border p-6 transition-colors hover:bg-muted/50 disabled:cursor-not-allowed disabled:opacity-60"
+				>
+					<div class="text-left">
+						<p class="text-base font-semibold">{model.name} - Complete Print Files</p>
+						<p class="mt-1 text-xs text-muted-foreground">
+							{#if model.combo}
+								ZIP archive · {model.combo.preSlicedParts} pre-sliced + {model.combo.nonSlicedParts} whole
+								panels
+							{:else}
+								ZIP archive · All parts included
+							{/if}
+						</p>
+					</div>
+					<span class={buttonVariants({ class: 'gap-2' })}>
+						{#if downloading}
+							<Loader2 class="size-4 animate-spin" />
+							Downloading...
+						{:else}
+							<Download class="size-4" />
+							Download ZIP
+						{/if}
+					</span>
+				</button>
+			{/if}
+			<p class="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+				Always free for individuals and builders. Other sites, directories and businesses need our
+				permission or a partnership first, see the <a
+					href={resolve('/license')}
+					class="underline hover:text-foreground">license</a
+				>. Car names, badges and designs belong to their owners, and we are not affiliated with
+				them.
+			</p>
 		</section>
 
 		<!-- Gallery -->
@@ -287,7 +433,11 @@
 			</h2>
 			<p class="mt-2 text-sm text-muted-foreground">
 				{#if model.combo}
-					Section previews for both the pre-sliced and non-sliced sets.
+					{#if model.pipeline}
+						The whole car, and previews of every pre-sliced and whole part.
+					{:else}
+						Section previews for both the pre-sliced and non-sliced sets.
+					{/if}
 				{:else}
 					Sliced parts, print progress, and assembly shots.
 				{/if}
@@ -295,30 +445,29 @@
 
 			{#if model.combo}
 				<!-- Tabs -->
-				<div class="mt-6 inline-flex rounded-lg border border-border p-1">
-					<button
-						onclick={() => (galleryTab = 'sliced')}
-						class="rounded-md px-4 py-1.5 text-sm font-medium transition-colors {galleryTab ===
-						'sliced'
-							? 'bg-foreground text-background'
-							: 'text-muted-foreground hover:text-foreground'}"
-					>
-						Pre-sliced
-						<span class="ml-1 text-xs opacity-70">{model.combo.slicedGallery.length}</span>
-					</button>
-					<button
-						onclick={() => (galleryTab = 'nonsliced')}
-						class="rounded-md px-4 py-1.5 text-sm font-medium transition-colors {galleryTab ===
-						'nonsliced'
-							? 'bg-foreground text-background'
-							: 'text-muted-foreground hover:text-foreground'}"
-					>
-						Non-sliced
-						<span class="ml-1 text-xs opacity-70">{model.combo.nonSlicedGallery.length}</span>
-					</button>
+				<div class="mt-6 inline-flex flex-wrap rounded-lg border border-border p-1">
+					{#each galleryTabs as tab (tab.id)}
+						<button
+							onclick={() => (selectedTab = tab.id)}
+							aria-pressed={activeTab?.id === tab.id}
+							class="rounded-md px-4 py-1.5 text-sm font-medium transition-colors {activeTab?.id ===
+							tab.id
+								? 'bg-foreground text-background'
+								: 'text-muted-foreground hover:text-foreground'}"
+						>
+							{tab.label}
+							<span class="ml-1 text-xs opacity-70">{tab.images.length}</span>
+						</button>
+					{/each}
 				</div>
 				<p class="mt-3 text-xs text-muted-foreground">
-					{#if galleryTab === 'sliced'}
+					{#if activeTab?.id === 'overview'}
+						Renders of the finished model.
+					{:else if model.pipeline && activeTab?.id === 'sliced'}
+						Each colour is one piece to print.
+					{:else if model.pipeline}
+						The same parts in one piece, for when you want to plan your own cuts.
+					{:else if activeTab?.id === 'sliced'}
 						Transparent previews of every pre-sliced section, grouped by vehicle area.
 					{:else}
 						Four-view previews of the whole non-sliced panels — ideal for planning custom cuts.
