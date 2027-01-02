@@ -18,6 +18,9 @@
 	import * as Dialog from '$lib/components/ui/dialog/index.js';
 	import { toast } from 'svelte-sonner';
 	import pyvLogo from '$lib/assets/PYV-BLACK.png';
+	import { getAllPrintableModels } from '$lib/data/printable-models';
+	import peelImg from '$lib/assets/images/models/peel-p50.webp';
+	import miuraImg from '$lib/assets/images/models/miura.webp';
 	import jeskoImg from '$lib/assets/images/models/jesko.webp';
 	import countachImg from '$lib/assets/images/models/countach.webp';
 	import f1Img from '$lib/assets/images/models/f1.webp';
@@ -29,7 +32,29 @@
 	import { track } from '$lib/analytics';
 
 	// Ready-to-print models
-	const printableModels = [
+	const printableModels: {
+		id: string;
+		name: string;
+		category: string;
+		image: string;
+		sfx?: string;
+		/** Rebuilt by our own conversion pipeline. */
+		pipeline?: boolean;
+	}[] = [
+		{
+			id: 'peel-p50',
+			name: 'Peel P50',
+			category: 'Microcar',
+			image: peelImg,
+			pipeline: true
+		},
+		{
+			id: 'lamborghini-miura-p400',
+			name: 'Lamborghini Miura P400',
+			category: 'Classic supercar',
+			image: miuraImg,
+			pipeline: true
+		},
 		{
 			id: 'koenigsegg-jesko',
 			name: 'Koenigsegg Jesko',
@@ -175,7 +200,7 @@
 
 <SEO
 	title="3D Car Model Library — 623+ Free Meshes | PYV"
-	description="Browse 623 car meshes and 4 ready-to-print models. Free downloads for Ford Mustang, Lamborghini, Ferrari, Porsche and more."
+	description={`Browse ${allCars.length} car meshes and ${getAllPrintableModels().length} ready-to-print models. Free downloads for Ford Mustang, Lamborghini, Ferrari, Porsche and more.`}
 	jsonLd={[
 		{
 			'@context': 'https://schema.org',
@@ -202,7 +227,7 @@
 					name: 'Can I 3D print these car models?',
 					acceptedAnswer: {
 						'@type': 'Answer',
-						text: 'The mesh library models are raw game-extracted meshes that need conversion before printing. Our Ready to Print collection contains watertight files tested on FDM and resin printers.'
+						text: 'Yes. The Ready to Print collection contains files prepared for printing, most of them already cut to fit a printer bed. The mesh library models are detailed car meshes that you convert before printing.'
 					}
 				},
 				{
@@ -218,7 +243,7 @@
 					name: 'Are these models free?',
 					acceptedAnswer: {
 						'@type': 'Answer',
-						text: 'Yes. All 623 models are free to download under Creative Commons BY-NC-SA 4.0. No account or signup required.'
+						text: 'Yes. All 623 models are free for individuals to download and use for personal projects. No account or signup required. Other sites and businesses need permission first.'
 					}
 				}
 			]
@@ -271,6 +296,13 @@
 						alt={model.name}
 						class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105"
 					/>
+					{#if model.pipeline}
+						<span
+							class="absolute top-3 left-3 rounded-full bg-foreground/90 px-2.5 py-1 text-[11px] font-medium text-background"
+						>
+							New, from our own pipeline
+						</span>
+					{/if}
 					<div
 						class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
 					>
@@ -307,10 +339,9 @@
 					/>
 				</button>
 				<p class="text-sm text-muted-foreground">
-					Game-extracted meshes based on 1:1 real car scans — ready for manual or sub-d conversion
-					to printable formats. We're also building an <a
-						href="/research"
-						class="underline hover:text-foreground">automated pipeline</a
+					Detailed car meshes, ready for manual or sub-d conversion to printable formats. We're also
+					building an <a href="/research" class="underline hover:text-foreground"
+						>automated pipeline</a
 					> to do this at scale.
 				</p>
 			</div>

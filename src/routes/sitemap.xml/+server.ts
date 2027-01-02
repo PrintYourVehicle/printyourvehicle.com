@@ -1,5 +1,7 @@
 import type { RequestHandler } from './$types';
 import { getAllCars } from '$lib/data/cars';
+import { getAllPrintableModels } from '$lib/data/printable-models';
+import { researchEntries } from '$lib/data/research';
 import { config } from '$lib/config';
 
 export const prerender = true;
@@ -11,17 +13,24 @@ export const GET: RequestHandler = () => {
 	const staticPages = [
 		{ path: '/', priority: '1.0', changefreq: 'weekly' },
 		{ path: '/models', priority: '0.9', changefreq: 'weekly' },
-		{ path: '/models/ready-to-print/koenigsegg-jesko', priority: '0.8', changefreq: 'monthly' },
-		{ path: '/models/ready-to-print/lamborghini-countach', priority: '0.8', changefreq: 'monthly' },
-		{ path: '/models/ready-to-print/f1-car', priority: '0.8', changefreq: 'monthly' },
-		{ path: '/models/ready-to-print/aventador-svj', priority: '0.8', changefreq: 'monthly' },
-		{ path: '/research', priority: '0.6', changefreq: 'monthly' },
+		...getAllPrintableModels().map(({ id }) => ({
+			path: `/models/ready-to-print/${id}`,
+			priority: '0.8',
+			changefreq: 'monthly'
+		})),
+		{ path: '/research', priority: '0.8', changefreq: 'weekly' },
+		...researchEntries.map(({ id }) => ({
+			path: `/research/${id}`,
+			priority: '0.6',
+			changefreq: 'yearly'
+		})),
 		{ path: '/from-founder', priority: '0.5', changefreq: 'monthly' },
 		{ path: '/help-us', priority: '0.5', changefreq: 'monthly' },
 		{ path: '/help-us/models-and-3d-scans', priority: '0.4', changefreq: 'monthly' },
 		{ path: '/help-us/research-and-tech', priority: '0.4', changefreq: 'monthly' },
 		{ path: '/help-us/funds', priority: '0.4', changefreq: 'monthly' },
 		{ path: '/help-us/socials', priority: '0.4', changefreq: 'monthly' },
+		{ path: '/license', priority: '0.4', changefreq: 'yearly' },
 		{ path: '/privacy', priority: '0.2', changefreq: 'yearly' }
 	];
 

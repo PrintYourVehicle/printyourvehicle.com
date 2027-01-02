@@ -16,8 +16,8 @@ export const GET: RequestHandler = () => {
 	const body = {
 		name: config.siteName,
 		url: site,
-		license: 'CC BY-NC-SA 4.0',
-		licenseUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+		license: 'Print Your Vehicle License (free for personal use)',
+		licenseUrl: `${config.siteUrl}/license`,
 		meshes: getAllCars().map((car) => ({
 			id: car.id,
 			make: car.make,

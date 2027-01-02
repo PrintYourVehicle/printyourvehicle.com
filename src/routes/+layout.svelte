@@ -145,7 +145,7 @@
 			url: `${siteUrl}/favicon.svg`
 		},
 		sameAs: [config.socials.github],
-		description: `Open-source platform providing free 3D car model meshes for 3D printing. ${modelCount} models from classic muscle cars to modern supercars.`
+		description: `Platform providing free 3D car model meshes for 3D printing. ${modelCount} models from classic muscle cars to modern supercars.`
 	})}${'<'}/script>`}
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html `<script type="application/ld+json">${jsonLd({

@@ -18,7 +18,7 @@
 					name: 'How can I contribute 3D car models?',
 					acceptedAnswer: {
 						'@type': 'Answer',
-						text: 'Submit your 3D car meshes via our GitHub repository. We accept Blender, OBJ, STL, FBX, and glTF formats. All contributions are credited and released free under CC BY-NC-SA 4.0.'
+						text: 'Submit your 3D car meshes via our GitHub repository. We accept Blender, OBJ, STL, FBX, and glTF formats. All contributions are credited and free for personal use under the Print Your Vehicle License.'
 					}
 				},
 				{
@@ -26,7 +26,7 @@
 					name: 'Are the 3D car models free to use?',
 					acceptedAnswer: {
 						'@type': 'Answer',
-						text: 'Yes, all models on Print Your Vehicle are free to download and use under Creative Commons BY-NC-SA 4.0 license. No account or signup required.'
+						text: 'Yes, all models on Print Your Vehicle are free for individuals to download, print and build for personal use. No account or signup required. Other sites and businesses need permission first.'
 					}
 				},
 				{

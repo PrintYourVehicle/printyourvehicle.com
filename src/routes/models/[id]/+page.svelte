@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { dev } from '$app/environment';
 	import { ArrowLeft, Download, Share2, Loader2 } from '@lucide/svelte';
@@ -170,7 +171,7 @@
 {:else}
 	<SEO
 		title="{car.make} {car.model} ({car.year}) — Free 3D Mesh | PYV"
-		description="Download free {car.make} {car.model} {car.year} 3D model mesh for 3D printing. Part of our open-source 623-car library."
+		description="Download free {car.make} {car.model} {car.year} 3D model mesh for 3D printing. Part of our free 623-car library."
 		image={car.gallery.body_front}
 		jsonLd={[
 			{
@@ -193,7 +194,7 @@
 					availability: 'https://schema.org/InStock',
 					url: `${config.siteUrl}/models/${car.id}`
 				},
-				license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+				license: `${config.siteUrl}/license`,
 				isAccessibleForFree: true,
 				keywords: [
 					'3D printing',
@@ -287,8 +288,8 @@
 					</li>
 				</ul>
 				<p class="mt-4 text-sm leading-relaxed text-muted-foreground">
-					A game-extracted mesh based on a 1:1 real car scan. This raw mesh can be converted to a
-					printable format using manual cleanup or sub-d methods. Check out our <a
+					A detailed car mesh with body and interior. It can be converted to a printable format
+					using manual cleanup or sub-d methods. Check out our <a
 						href="/research"
 						class="underline hover:text-foreground">research</a
 					> for progress on automating this pipeline.
@@ -400,15 +401,17 @@
 		</section>
 	</div>
 
-	<!-- Research Use Notice -->
+	<!-- License notice -->
 	<Dialog.Root bind:open={noticeOpen}>
 		<Dialog.Content class="sm:max-w-lg">
 			<Dialog.Header>
-				<Dialog.Title>Research Use Notice</Dialog.Title>
+				<Dialog.Title>Free for personal use</Dialog.Title>
 				<Dialog.Description class="pt-2 leading-relaxed">
-					These files are provided as part of a non-commercial research and community project.
-					PrintYourVehicle does not claim ownership of third-party vehicle designs, trademarks, game
-					assets, or other intellectual property contained in these files.
+					You can download, print, build and modify these files for yourself, always free. Other
+					sites and businesses need our permission first, see the
+					<a href={resolve('/license')} class="underline hover:text-foreground">license</a>. Print
+					Your Vehicle does not claim ownership of vehicle designs, trademarks or other third-party
+					material in these files.
 				</Dialog.Description>
 			</Dialog.Header>
 			<div class="space-y-3 text-sm leading-relaxed text-muted-foreground">

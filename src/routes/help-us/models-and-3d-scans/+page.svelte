@@ -7,7 +7,7 @@
 
 <SEO
 	title="Contribute 3D Models & Car Scans | Help PYV"
-	description="Submit your 3D car scans or game-extracted models to our open-source library. All contributors credited. Files free forever."
+	description="Submit your 3D car scans or models to our free library. All contributors credited. Always free for builders."
 />
 
 <div class="mx-auto px-4 sm:px-6 md:w-9/12 lg:px-0">

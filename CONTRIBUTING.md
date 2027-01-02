@@ -3,7 +3,8 @@
 Thanks for helping. Code, models, research and docs are all welcome.
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Contributed code is
-licensed under the [GNU AGPL-3.0](LICENSE) and contributed models and content are CC BY-NC-SA 4.0, see [LICENSES.md](LICENSES.md).
+licensed under the [GNU AGPL-3.0](LICENSE) and contributed models and content are published
+under the Print Your Vehicle License (free for personal use), see [LICENSES.md](LICENSES.md).
 
 ## Setup
 
@@ -66,8 +67,7 @@ Ready-to-print release:
 2. Add a definition in `src/lib/data/printable-models.ts` and the page to the sitemap.
 
 The catalog in git stores keys only. `assetUrl(key)` in `src/lib/config.ts` turns a key into a URL.
-Only submit models you have the right to share, and note the source. Game-extracted meshes
-are accepted for research use under the terms in [LICENSES.md](LICENSES.md).
+Only submit models you have the right to share, and note the source. See the terms in [LICENSES.md](LICENSES.md).
 
 ## Reporting problems
 

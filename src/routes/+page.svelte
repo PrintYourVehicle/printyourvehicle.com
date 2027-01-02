@@ -1,6 +1,7 @@
 <script lang="ts">
 	import SEO from '$lib/components/SEO.svelte';
 	import Hero from '$lib/components/Hero.svelte';
+	import PipelineResults from '$lib/components/PipelineResults.svelte';
 	import About from '$lib/components/About.svelte';
 	import FeaturedModels from '$lib/components/FeaturedModels.svelte';
 	import CommunityBuilds from '$lib/components/CommunityBuilds.svelte';
@@ -8,6 +9,10 @@
 	import JoinCommunity from '$lib/components/JoinCommunity.svelte';
 	import ScanDonations from '$lib/components/ScanDonations.svelte';
 
+	import peelHero from '$lib/assets/images/home/peel-p50-hero.webp';
+	import peelHeroMobile from '$lib/assets/images/home/peel-p50-hero-mobile.webp';
+	import miuraHero from '$lib/assets/images/home/miura-hero.webp';
+	import miuraHeroMobile from '$lib/assets/images/home/miura-hero-mobile.webp';
 	import jeskoHero from '$lib/assets/images/home/jesko-hero.webp';
 	import countachHero from '$lib/assets/images/home/countach-hero.webp';
 	import f1Hero from '$lib/assets/images/home/f1-hero.webp';
@@ -22,6 +27,18 @@
 	import aventadorSfx from '$lib/assets/sfx/aventador_startup.mp3';
 
 	const heroModels = [
+		{
+			name: 'Lamborghini Miura P400',
+			href: '/models/ready-to-print/lamborghini-miura-p400',
+			image: miuraHero,
+			mobileImage: miuraHeroMobile
+		},
+		{
+			name: 'Peel P50',
+			href: '/models/ready-to-print/peel-p50',
+			image: peelHero,
+			mobileImage: peelHeroMobile
+		},
 		{
 			name: 'Koenigsegg Jesko',
 			href: '/models/ready-to-print/koenigsegg-jesko',
@@ -56,11 +73,12 @@
 
 <SEO
 	title="Free 3D Car Models for Printing | Print Your Vehicle"
-	description="Download 600+ free 3D car model meshes ready for 3D printing. Open-source library from classic muscle cars to modern supercars."
+	description="Free 1:1 car files: 600+ car meshes and ready-to-print models, including the Peel P50 and Lamborghini Miura rebuilt by our own mesh-to-CAD pipeline."
 />
 
 <Hero models={heroModels} />
 <div class="mx-auto px-4 sm:px-6 md:w-9/12 lg:px-0">
+	<PipelineResults />
 	<About />
 	<FeaturedModels />
 	<CommunityBuilds />
