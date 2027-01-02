@@ -15,6 +15,13 @@ export interface DownloadEvent {
 	make?: string;
 	modelName?: string;
 	fileType: string;
+	/** Model page the download came from, as an absolute URL. */
+	pageLocation?: string;
+	pageTitle?: string;
+	/** Name of the file the visitor receives. */
+	fileName?: string;
+	/** Absolute URL of the download link. */
+	linkUrl?: string;
 }
 
 const MP_ENDPOINT = 'https://www.google-analytics.com/mp/collect';
@@ -23,6 +30,14 @@ const MP_ENDPOINT = 'https://www.google-analytics.com/mp/collect';
 export function clientIdFromCookie(cookieHeader: string | null): string | undefined {
 	const match = cookieHeader?.match(/(?:^|;\s*)_ga=GA\d+\.\d+\.(\d+\.\d+)/);
 	return match?.[1];
+}
+
+function pathOf(location?: string): string | undefined {
+	try {
+		return location ? new URL(location).pathname : undefined;
+	} catch {
+		return undefined;
+	}
 }
 
 type PlatformLike =
@@ -68,6 +83,11 @@ export function trackDownload(
 			make: event.make,
 			model_name: event.modelName,
 			file_type: event.fileType,
+			page_location: event.pageLocation,
+			page_path: pathOf(event.pageLocation),
+			page_title: event.pageTitle,
+			file_name: event.fileName,
+			link_url: event.linkUrl,
 			...location
 		};
 		for (const key of Object.keys(params)) {

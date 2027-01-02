@@ -41,13 +41,13 @@ Outbound, Discord and GitHub clicks come from one delegated click listener in `s
 
 Sent from `/api/download/mesh/[id]` and `/api/download/ready-to-print/[model]` through the GA4 Measurement Protocol, after the file is found and the rate limit passed. It runs inside `waitUntil`, is never awaited, and errors are ignored.
 
-Parameters: `download_type` (`mesh` or `ready_to_print`), `model_id`, `make`, `model_name`, `file_type`, `country`, `region`, `city`, `continent`, `timezone`, `asn`. Location also goes in the Measurement Protocol `user_location` field.
+Parameters: `download_type` (`mesh` or `ready_to_print`), `model_id`, `make`, `model_name`, `file_type`, `page_location`, `page_path`, `page_title`, `file_name`, `link_url`, `country`, `region`, `city`, `continent`, `timezone`, `asn`. Location also goes in the Measurement Protocol `user_location` field.
 
 `client_id` is the visitor's `_ga` cookie id when present, otherwise a random UUID per request. The IP address is never sent and never hashed.
 
 ## GA4 custom dimensions
 
-Event parameters appear in reports only after registration. In GA4 go to Admin > Custom definitions > Create custom dimension, scope Event, and add one per parameter you want to report on: `download_type`, `model_id`, `make`, `model_name`, `file_type`, `mesh_id`, `country`, `region`, `city`, `continent`, `timezone`, `asn`, `link_domain`, `search_term`. Data takes up to 24 hours to show up.
+Event parameters appear in reports only after registration. In GA4 go to Admin > Custom definitions > Create custom dimension, scope Event, and add one per parameter you want to report on: `download_type`, `model_id`, `make`, `model_name`, `file_type`, `file_name`, `link_url`, `mesh_id`, `country`, `region`, `city`, `continent`, `timezone`, `asn`, `link_domain`, `search_term`. Data takes up to 24 hours to show up.
 
 ## Privacy
 

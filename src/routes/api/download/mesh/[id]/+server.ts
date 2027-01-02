@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { checkRateLimit, getClientIp, rateLimitedResponse } from '$lib/server/rate-limit';
 import { trackDownload } from '$lib/server/analytics';
+import { config } from '$lib/config';
 import { getCarById, getCarFileKey } from '$lib/data/cars';
 
 export const GET: RequestHandler = async ({ params, platform, request, url }) => {
@@ -49,15 +50,19 @@ export const GET: RequestHandler = async ({ params, platform, request, url }) =>
 		error(404, 'File not found in storage');
 	}
 
+	const filename = `${car.make}_${car.model}_${fileType}.blend`.replace(/\s+/g, '_');
+
 	trackDownload(request, platform, {
 		downloadType: 'mesh',
 		modelId: car.id,
 		make: car.make,
 		modelName: car.model,
-		fileType
+		fileType,
+		pageLocation: `${config.siteUrl}/models/${encodeURIComponent(car.id)}`,
+		pageTitle: `${car.make} ${car.model}`,
+		fileName: filename,
+		linkUrl: `${config.siteUrl}${url.pathname}${url.search}`
 	});
-
-	const filename = `${car.make}_${car.model}_${fileType}.blend`.replace(/\s+/g, '_');
 
 	return new Response(object.body, {
 		headers: {

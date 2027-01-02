@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
+import { config } from '$lib/config';
 import { getPrintableModel, getReadyToPrintKey } from '$lib/data/printable-models';
 import { trackDownload } from '$lib/server/analytics';
 import { checkRateLimit, getClientIp, rateLimitedResponse } from '$lib/server/rate-limit';
@@ -42,7 +43,11 @@ export const GET: RequestHandler = async ({ params, platform, request, url }) =>
 		modelId: model,
 		make: printable?.manufacturer,
 		modelName: printable?.name,
-		fileType: file ?? 'zip'
+		fileType: file ?? 'zip',
+		pageLocation: `${config.siteUrl}/models/ready-to-print/${encodeURIComponent(model)}`,
+		pageTitle: printable ? `${printable.manufacturer} ${printable.name}` : model,
+		fileName: file ? filename : `${model}.zip`,
+		linkUrl: `${config.siteUrl}${url.pathname}${url.search}`
 	});
 
 	return new Response(object.body, {
