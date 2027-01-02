@@ -231,7 +231,7 @@ const definitions: Record<string, PrintableModelDefinition> = {
 				title: 'Print files',
 				description:
 					'566 STL files: 473 pieces cut for a 200 x 200 mm printer bed, and the same 93 parts whole. A real build uses 265 of the pieces. The other 208 are for a display model only.',
-				bytes: 103405697,
+				bytes: 103430353,
 				key: `${READY_TO_PRINT_PREFIX}/peel-p50/peel-p50.zip`
 			},
 			{
@@ -239,7 +239,7 @@ const definitions: Record<string, PrintableModelDefinition> = {
 				title: 'Build guide',
 				description:
 					'33 pages with pictures: tools, budget, motors, welding, body, assembly and safety checks. Start here.',
-				bytes: 8873455,
+				bytes: 8903530,
 				key: `${READY_TO_PRINT_PREFIX}/peel-p50/peel-p50-build-guide.pdf`
 			},
 			{
@@ -247,7 +247,7 @@ const definitions: Record<string, PrintableModelDefinition> = {
 				title: 'Chassis',
 				description:
 					'Plans for the welded frame on ten A3 sheets, plates at full size to cut from, and CAD of the frame, suspension and steering.',
-				bytes: 11765600,
+				bytes: 11790256,
 				key: `${READY_TO_PRINT_PREFIX}/peel-p50/peel-p50-chassis.zip`
 			},
 			{
@@ -255,7 +255,7 @@ const definitions: Record<string, PrintableModelDefinition> = {
 				title: 'Plywood buck',
 				description:
 					'Six 12 mm plywood sheets to cut into 32 ribs, a full-size form to shape the body over. With window patterns and outline templates.',
-				bytes: 8239761,
+				bytes: 8264417,
 				key: `${READY_TO_PRINT_PREFIX}/peel-p50/peel-p50-buck.zip`
 			},
 			{
@@ -263,7 +263,7 @@ const definitions: Record<string, PrintableModelDefinition> = {
 				title: 'CAD files',
 				description:
 					'STEP files of the whole car and all 115 parts, and a Blender file. Take these to change the design.',
-				bytes: 192117372,
+				bytes: 192142028,
 				key: `${READY_TO_PRINT_PREFIX}/peel-p50/peel-p50-cad.zip`
 			}
 		],

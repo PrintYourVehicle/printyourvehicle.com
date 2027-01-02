@@ -176,7 +176,7 @@
 				<img
 					src={model.banner}
 					alt={model.name}
-					class="max-h-[480px] w-full object-cover object-center"
+					class="max-h-[480px] w-full object-cover object-center 2xl:max-h-[600px]"
 				/>
 			</div>
 		</section>

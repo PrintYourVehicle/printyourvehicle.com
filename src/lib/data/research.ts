@@ -51,7 +51,8 @@ export const researchEntries: ResearchEntry[] = [
 		outcome: 'works',
 		outcomeLabel: 'Community verified',
 		cover: peelCover,
-		coverAlt: 'Peel P50 with its CAD patch lines drawn over blue paint',
+		coverAlt:
+			'The Peel P50 body taken apart into its CAD surfaces: roof, cabin, door, belt strip, floor and windows, each in its own colour',
 		stats: [
 			{ value: '115', label: 'parts, all valid CAD solids' },
 			{ value: '265', label: 'print pieces for a 200 mm bed' },
