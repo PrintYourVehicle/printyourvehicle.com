@@ -160,12 +160,14 @@
 						<Download class="size-4" />
 						Get the files
 					</Button>
-					<a
-						href="/research/{model.pipeline?.researchId ?? ''}"
-						class="text-sm font-medium underline underline-offset-4 transition-colors hover:text-muted-foreground"
-					>
-						Made by our own conversion pipeline
-					</a>
+					{#if model.pipeline}
+						<a
+							href="/research/{model.pipeline.researchId}"
+							class="text-sm font-medium underline underline-offset-4 transition-colors hover:text-muted-foreground"
+						>
+							Made by our own conversion pipeline
+						</a>
+					{/if}
 				</div>
 			{/if}
 		</section>
