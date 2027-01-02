@@ -1,5 +1,8 @@
 import { assetUrl } from '$lib/config';
 import {
+	F1_CAR_FILES,
+	F1_NONSLICED_FILES,
+	F1_PRESLICED_FILES,
 	MIURA_CAR_FILES,
 	MIURA_PART_FILES,
 	PEEL_P50_CAR_FILES,
@@ -432,11 +435,11 @@ const definitions: Record<string, PrintableModelDefinition> = {
 		year: '2024',
 		tagline: 'ENGINEERING AT THE LIMIT.',
 		description:
-			'A detailed Formula 1 car based on the 2024 season regulations. 525 individual parts, pre-sliced for a 300x300mm printer bed. Full aerodynamic package including front wing, rear wing, floor, diffuser, and sidepods. One of the most complex print-ready models in the collection.',
+			'A detailed Formula 1 car based on the 2024 season regulations. Full aerodynamic package including front wing, rear wing, floor, diffuser, and sidepods. It comes two ways: 525 parts pre-sliced for a 300x300mm printer bed, and a whole-piece version with the cuts joined back together (64 pieces plus the full car in one file) for large printers or your own cuts. It is the bodywork only, without wheels. One of the most complex print-ready models in the collection.',
 		origin: 'COMMUNITY DESIGNED',
 		scale: '1:1',
 		material: 'PLA / PETG',
-		totalParts: 525,
+		totalParts: 589,
 		preSliced: true,
 		fileFormat: 'OBJ',
 		build: {
@@ -446,7 +449,34 @@ const definitions: Record<string, PrintableModelDefinition> = {
 			sizeNote: 'Measured from the files.'
 		},
 		zipKey: `${READY_TO_PRINT_PREFIX}/f1-car/f1-2024.zip`,
-		gallery: buildGallery('f1-car', 3, ['png'])
+		gallery: buildNamedGallery('f1-car', '', F1_CAR_FILES),
+		combo: {
+			preSlicedParts: 525,
+			nonSlicedParts: 64,
+			slicedGallery: [
+				...buildGallery('f1-car', 3, ['png']),
+				...buildNamedGallery('f1-car', 'presliced', F1_PRESLICED_FILES)
+			],
+			nonSlicedGallery: buildNamedGallery('f1-car', 'nonsliced', F1_NONSLICED_FILES)
+		},
+		downloads: [
+			{
+				id: 'print',
+				title: 'Pre-sliced print files',
+				description: '525 OBJ parts cut for a 300 x 300 mm printer bed, with an assembly sequence.',
+				bytes: 20624534,
+				key: `${READY_TO_PRINT_PREFIX}/f1-car/f1-2024.zip`
+			},
+			{
+				id: 'nonsliced',
+				title: 'Whole-piece print files',
+				description:
+					'The same car with the cuts joined back together: 64 whole pieces plus the full car as one OBJ, and a list that maps each piece to the pre-sliced parts. The body is one 5.6 m piece, so cut it in your slicer. Meshes are not repaired.',
+				bytes: 40859336,
+				key: `${READY_TO_PRINT_PREFIX}/f1-car/f1-2024-nonsliced.zip`
+			}
+		],
+		note: 'This release is the bodywork. Wheels, tyres and suspension are not part of it.'
 	},
 	'aventador-svj': {
 		id: 'aventador-svj',

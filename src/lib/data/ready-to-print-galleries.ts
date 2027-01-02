@@ -1,5 +1,33 @@
 /** Gallery file names of the pipeline cars, as uploaded to R2 under ready-to-print/<id>/gallery/. */
 
+/** F1 car: renders in gallery/ (the 01-03.png pre-sliced previews are listed in the pre-sliced tab), presliced/ and nonsliced/. */
+export const F1_CAR_FILES = [
+	'front-three-quarter.jpg',
+	'rear-three-quarter.jpg',
+	'side-left.jpg',
+	'side-right.jpg',
+	'top.jpg',
+	'front.jpg',
+	'rear.jpg',
+	'front-wing-and-nose.jpg',
+	'front-wing-head-on.jpg',
+	'halo-and-cockpit.jpg',
+	'airbox-and-engine-cover.jpg',
+	'sidepod-and-floor.jpg',
+	'rear-wing.jpg',
+	'diffuser-and-rear.jpg'
+];
+
+export const F1_PRESLICED_FILES = [
+	'front-three-quarter.jpg',
+	'rear-three-quarter.jpg',
+	'side-left.jpg',
+	'top.jpg',
+	'halo-and-cockpit.jpg'
+];
+
+export const F1_NONSLICED_FILES = ['front-three-quarter.jpg', 'rear-three-quarter.jpg', 'top.jpg'];
+
 export const PEEL_P50_CAR_FILES = [
 	'01-front-three-quarter.jpg',
 	'02-rear-three-quarter.jpg',
